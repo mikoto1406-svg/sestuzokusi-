@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>接続詞ゲーム</title>
+<style>
+body{
+    font-family: sans-serif;
+    text-align:center;
+    background:#f0f8ff;
+    margin-top:50px;
+}
+#question{
+    font-size:24px;
+    margin:30px;
+}
+button{
+    font-size:20px;
+    margin:10px;
+    padding:10px 20px;
+}
+#result{
+    font-size:24px;
+    margin-top:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>接続詞ゲーム</h1>
+
+<div id="question"></div>
+
+<div id="choices"></div>
+
+<div id="result"></div>
+
+<p>得点：<span id="score">0</span></p>
+
+<script>
+const questions = [
+{
+    first:"雨が降っています。",
+    second:"試合は予定どおり行われます。",
+    answer:"しかし",
+    choices:["しかし","だから","そして"]
+},
+{
+    first:"朝ごはんを食べました。",
+    second:"学校へ行きました。",
+    answer:"そして",
+    choices:["しかし","そして","だから"]
+},
+{
+    first:"熱がありました。",
+    second:"学校を休みました。",
+    answer:"だから",
+    choices:["だから","しかし","また"]
+},
+{
+    first:"宿題を終えました。",
+    second:"ゲームをしました。",
+    answer:"そして",
+    choices:["そして","しかし","だから"]
+},
+{
+    first:"一生懸命勉強しました。",
+    second:"テストの点が上がりました。",
+    answer:"だから",
+    choices:["だから","しかし","そして"]
+}
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion(){
+    if(current >= questions.length){
+        document.getElementById("question").innerHTML =
+        "ゲーム終了！";
+        document.getElementById("choices").innerHTML = "";
+        document.getElementById("result").innerHTML =
+        "最終得点：" + score + " / " + questions.length;
+        return;
+    }
+
+    const q = questions[current];
+
+    document.getElementById("question").innerHTML =
+    `${q.first}<br><br>（　　　）<br><br>${q.second}`;
+
+    const choicesDiv = document.getElementById("choices");
+    choicesDiv.innerHTML = "";
+
+    q.choices.forEach(choice=>{
+        const btn = document.createElement("button");
+        btn.textContent = choice;
+        btn.onclick = ()=>checkAnswer(choice);
+        choicesDiv.appendChild(btn);
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+
+function checkAnswer(choice){
+    const q = questions[current];
+
+    if(choice === q.answer){
+        document.getElementById("result").textContent = "⭕ 正解！";
+        score++;
+    }else{
+        document.getElementById("result").textContent =
+        `❌ 不正解！ 正解は「${q.answer}」`;
+    }
+
+    document.getElementById("score").textContent = score;
+
+    current++;
+
+    setTimeout(showQuestion,1500);
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
